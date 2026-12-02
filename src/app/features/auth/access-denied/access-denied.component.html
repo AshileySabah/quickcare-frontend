@@ -1,7 +1,12 @@
-<ui-auth-layout>
-  <div role="alert">
-    <h1 class="auth-layout__title">Acesso negado</h1>
-    <p class="auth-layout__subtitle">Você não tem permissão para acessar esta página.</p>
-    <ui-button [fullWidth]="true" (click)="goToLogin()">Voltar para o login</ui-button>
-  </div>
-</ui-auth-layout>
+<ui-status-page icon="lock" [heading]="title()" [message]="message()">
+  @if (switchTarget()) {
+    <ui-button [fullWidth]="true" [loading]="switching()" [disabled]="switching()" (click)="switchProfile()">
+      {{ switchLabel() }}
+    </ui-button>
+    <ui-button variant="secondary" [fullWidth]="true" [disabled]="switching()" (click)="goHome()">
+      Voltar para o início
+    </ui-button>
+  } @else {
+    <ui-button [fullWidth]="true" (click)="goHome()">Voltar para o início</ui-button>
+  }
+</ui-status-page>

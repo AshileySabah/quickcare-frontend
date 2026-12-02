@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { CanActivateFn, RedirectCommand, Router } from '@angular/router';
 import { map } from 'rxjs/operators';
 import { AuthService } from '../auth/auth.service';
 import { homeRouteFor } from '../auth/home-route';
@@ -17,7 +17,7 @@ export const newProfileGuard: CanActivateFn = (route) => {
       }
 
       if (user.role === 'admin') {
-        return router.parseUrl('/acesso-negado');
+        return new RedirectCommand(router.parseUrl('/acesso-negado'), { skipLocationChange: true });
       }
 
       if (authService.profiles().some((profile) => profile.role === role)) {

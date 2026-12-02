@@ -1,0 +1,53 @@
+@use 'tokens' as tokens;
+
+.ui-status-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: tokens.space(3);
+  max-width: 480px;
+  margin: tokens.space(8) auto 0;
+  padding: tokens.space(8) tokens.space(6);
+  text-align: center;
+  background-color: tokens.color('gray', 0);
+  border: 1px solid tokens.color('gray', 200);
+  border-radius: tokens.radius('lg');
+
+  @include tokens.respond('md') {
+    margin-top: tokens.space(16);
+  }
+}
+
+.ui-status-page__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  color: tokens.color('teal', 600);
+  background-color: tokens.color('teal', 50);
+  border-radius: tokens.radius('full');
+}
+
+.ui-status-page__title {
+  font-size: tokens.font-size('xl');
+  font-weight: tokens.font-weight('medium');
+  color: tokens.color('gray', 900);
+}
+
+.ui-status-page__message {
+  font-size: tokens.font-size('base');
+  color: tokens.color('gray', 600);
+}
+
+.ui-status-page__actions {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: tokens.space(2);
+  margin-top: tokens.space(3);
+
+  &:empty {
+    display: none;
+  }
+}

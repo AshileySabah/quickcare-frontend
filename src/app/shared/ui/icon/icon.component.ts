@@ -14,7 +14,9 @@ export type IconName =
   | 'chevron-down'
   | 'ban'
   | 'trash'
-  | 'plus';
+  | 'plus'
+  | 'lock'
+  | 'search';
 
 @Component({
   selector: 'ui-icon',
@@ -88,6 +90,14 @@ export type IconName =
         @case ('plus') {
           <path d="M12 5v14" />
           <path d="M5 12h14" />
+        }
+        @case ('lock') {
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        }
+        @case ('search') {
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
         }
         @case ('x-circle') {
           <circle cx="12" cy="12" r="10" />

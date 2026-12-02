@@ -162,17 +162,40 @@ describe('Login e sessão', () => {
     cy.location('pathname').should('eq', '/login');
   });
 
-  it('rota de outro papel leva a acesso negado', () => {
+  it('rota de outro papel mostra acesso negado sem deslogar e volta para o início do perfil', () => {
     cy.visitAs('/admin', sessaoPaciente());
-    cy.location('pathname').should('eq', '/acesso-negado');
-    cy.contains('h1', 'Acesso negado').should('be.visible');
-    cy.button('Voltar para o login').click();
-    cy.location('pathname').should('eq', '/login');
+    cy.location('pathname').should('eq', '/admin');
+    cy.contains('h1', 'Esta página não é para o seu perfil').should('be.visible');
+    cy.contains('Esta área é exclusiva da equipe de administração do QuickCare. Você está usando o perfil de Paciente.').should(
+      'be.visible',
+    );
+    cy.get('[aria-label="Abrir menu da conta"]').should('be.visible');
+    cy.button('Voltar para o início').click();
+    cy.location('pathname').should('eq', '/patient');
+  });
+
+  it('com os dois perfis, rota do outro perfil oferece a troca e abre a página tentada', () => {
+    api('PATCH', '/auth/perfil-ativo', sessaoAmbos('PROFISSIONAL')).as('trocar');
+    cy.visitAs('/professional/propostas', sessaoAmbos('PACIENTE'));
+    cy.location('pathname').should('eq', '/professional/propostas');
+    cy.contains('h1', 'Esta página é do seu perfil de Profissional').should('be.visible');
+    cy.button('Entrar como Profissional').click();
+    cy.wait('@trocar').its('request.body').should('deep.equal', { perfil: 'PROFISSIONAL' });
+    cy.location('pathname').should('eq', '/professional/propostas');
+    cy.contains('h1', 'Esta página é do seu perfil de Profissional').should('not.exist');
   });
 
   it('rota inexistente redireciona para o login', () => {
     cy.visitGuest('/rota-que-nao-existe');
     cy.location('pathname').should('eq', '/login');
+  });
+
+  it('logado, rota inexistente mostra página não encontrada', () => {
+    cy.visitAs('/rota-que-nao-existe', sessaoPaciente());
+    cy.location('pathname').should('eq', '/rota-que-nao-existe');
+    cy.contains('h1', 'Página não encontrada').should('be.visible');
+    cy.button('Voltar para o início').click();
+    cy.location('pathname').should('eq', '/patient');
   });
 
   it('profissional pendente não acessa a área do profissional', () => {
@@ -255,6 +278,7 @@ describe('Alternância de perfil', () => {
 
   it('admin não cria perfil de paciente', () => {
     cy.visitAs('/criar-perfil/paciente', sessaoAdmin());
-    cy.location('pathname').should('eq', '/acesso-negado');
+    cy.location('pathname').should('eq', '/criar-perfil/paciente');
+    cy.contains('h1', 'Esta página não é para o seu perfil').should('be.visible');
   });
 });

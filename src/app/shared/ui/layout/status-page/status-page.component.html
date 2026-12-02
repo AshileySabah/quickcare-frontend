@@ -1,0 +1,20 @@
+<ui-app-shell
+  [homeLink]="shell().homeLink"
+  [brandLabel]="shell().brandLabel"
+  [navLabel]="shell().navLabel"
+  [navItems]="navItems"
+  [profileLink]="shell().profileLink"
+  [documentsLink]="shell().documentsLink"
+  [securityLink]="shell().securityLink"
+>
+  <section class="ui-status-page" aria-labelledby="ui-status-page-title">
+    <span class="ui-status-page__icon">
+      <ui-icon [name]="icon()" [size]="32"></ui-icon>
+    </span>
+    <h1 id="ui-status-page-title" class="ui-status-page__title">{{ heading() }}</h1>
+    <p class="ui-status-page__message">{{ message() }}</p>
+    <div class="ui-status-page__actions">
+      <ng-content></ng-content>
+    </div>
+  </section>
+</ui-app-shell>

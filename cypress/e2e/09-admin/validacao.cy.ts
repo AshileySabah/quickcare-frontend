@@ -40,7 +40,8 @@ describe('Admin · menu e acesso', () => {
 
   it('paciente não entra nas telas do admin', () => {
     cy.visitAs('/admin/disputas', sessaoPaciente());
-    cy.location('pathname').should('eq', '/acesso-negado');
+    cy.location('pathname').should('eq', '/admin/disputas');
+    cy.contains('h1', 'Esta página não é para o seu perfil').should('be.visible');
   });
 });
 

@@ -125,6 +125,7 @@ export const routes: Routes = [
   },
   {
     path: 'acesso-negado',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/auth/access-denied/access-denied.component').then(
         (m) => m.AccessDeniedComponent,
@@ -499,5 +500,10 @@ export const routes: Routes = [
       },
     ],
   },
-  { path: '**', redirectTo: 'login' },
+  {
+    path: '**',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/auth/not-found/not-found.component').then((m) => m.NotFoundComponent),
+  },
 ];
